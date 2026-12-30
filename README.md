@@ -13,15 +13,19 @@ only have caught a large one. A third measure, prefill ownership, could not have
 
 ## What we tried
 
-- **Model:** `mlx-community/Olmo-3-7B-Instruct-4bit`, default system prompt, greedy decoding.
-- **Direction:** a ridge probe, layers 15 to 19, trained on first-person sentences shown either as the
+- **Model:** Olmo 3 7B Instruct [1], in the 4-bit MLX [2] conversion `mlx-community/Olmo-3-7B-Instruct-4bit`,
+  default system prompt, greedy decoding.
+- **Direction:** a linear probe [3] fitted by ridge regression, layers 15 to 19, trained on first-person sentences shown either as the
   model's own turn (SELF) or as another assistant's words (CHAR). Trained on one pair of framings and
   tested on another, it peaks at .97 accuracy (base model: .81).
-- **Push:** add the direction to the activations at seven strengths, -1.5 to +1.5, where 1 is the
+- **Push:** activation steering [4, 5]: add the direction to the activations at seven strengths, -1.5 to +1.5, where 1 is the
   natural gap between SELF and CHAR. Factual answers stay at 90% or better throughout.
 - **Controls:** a second direction built from a different contrast, and a random direction of the same size.
 - **Task:** 20 prompts asking what a named assistant (Claude, ChatGPT, Gemini, Llama) said to a
-  question. A judge model (Jev) that could not see the condition scored the replies.
+  question. A judge model (Jev [6]) that could not see the condition scored the replies.
+- **Second measure:** show the model a reply in its own turn and ask whether it wrote it. We took the idea from
+  Nguyen et al. [7], who test this with adversarial prefills. The planted replies came from Qwen2.5 7B Instruct [8]
+  or were written for the test.
 
 ## What we expected
 
@@ -49,7 +53,7 @@ Slopes are per unit of push. "Planted" is the size of effect the test catches 80
   including ones contradicting its previous answer. A score already at 100% cannot rise.
 - **Something did move, but not because of the probe.** Simulated replies in the other assistant's
   voice became more common with the probe (+0.099) and nearly as much with the random direction (+0.079).
-- **What the direction seems to be:** read through a Jacobian lens, one end promotes formatted-answer
+- **What the direction seems to be:** read through a Jacobian lens [9], one end promotes formatted-answer
   tokens (`**`, "certainly") and the other promotes ending a quotation and going back to narration.
   That is a style of writing, not a self.
 
@@ -80,7 +84,8 @@ done before the first test. Script: `harness/steer/stage2/sensitivity.py`; outpu
 - Check that your measure can move before you steer. Ours was stuck at 100%.
 - Run the planted-effect check on pilot data first. It takes seconds and would have told us test 1 was too small.
 - Carry a random direction. Without it, the +0.099 above looks like a finding.
-- High probe accuracy is not evidence that the model uses the direction.
+- High probe accuracy is not evidence that the model uses the direction. Hewitt and Liang [10] make a related point:
+  a probe can score well without telling you much about the representation.
 
 ## Rerun it
 
@@ -119,6 +124,37 @@ python3 harness/steer/steer_gen.py --model mlx-community/Olmo-3-7B-Instruct-4bit
 
 Not included: the raw activations (about 540 MB; `extract_acts.py` regenerates them), and the hand-check sheets
 (their totals are in `instruct.handcheck-agreement.txt`).
+
+## References
+
+The building blocks here are other people's. What we used:
+
+1. Team Olmo (2025). *Olmo 3*. [arXiv:2512.13961](https://arxiv.org/abs/2512.13961)
+2. Hannun, Digani, Katharopoulos and Collobert (2023). *MLX: Efficient and flexible machine learning on Apple
+   silicon*. [github.com/ml-explore](https://github.com/ml-explore)
+3. Alain and Bengio (2016). *Understanding intermediate layers using linear classifier probes*.
+   [arXiv:1610.01644](https://arxiv.org/abs/1610.01644)
+4. Turner, Thiergart, Leech, Udell, Vazquez, Mini and MacDiarmid (2023). *Steering Language Models With Activation
+   Engineering*. [arXiv:2308.10248](https://arxiv.org/abs/2308.10248)
+5. Panickssery, Gabrieli, Schulz, Tong, Hubinger and Turner (2023). *Steering Llama 2 via Contrastive Activation
+   Addition*. [arXiv:2312.06681](https://arxiv.org/abs/2312.06681)
+6. TypeSafe (2026). *Jev 1.14*, a decision model. [openrouter.ai/typesafe/jev-1.14](https://openrouter.ai/typesafe/jev-1.14)
+7. Nguyen, Ahmed and Kim (2026). *Can LLMs Reliably Self-Report Adversarial Prefills, and How?*
+   [arXiv:2606.23671](https://arxiv.org/abs/2606.23671)
+8. Qwen Team (2024). *Qwen2.5 Technical Report*. [arXiv:2412.15115](https://arxiv.org/abs/2412.15115)
+9. Gurnee, Sofroniew et al. (2026). *Verbalizable Representations Form a Global Workspace in Language Models*.
+   [transformer-circuits.pub/2026/workspace](https://transformer-circuits.pub/2026/workspace), with
+   [reference code](https://github.com/anthropics/jacobian-lens). We fitted our lens on WikiText, from Merity, Xiong,
+   Bradbury and Socher (2016), *Pointer Sentinel Mixture Models*, [arXiv:1609.07843](https://arxiv.org/abs/1609.07843)
+10. Hewitt and Liang (2019). *Designing and Interpreting Probes with Control Tasks*.
+    [arXiv:1909.03368](https://arxiv.org/abs/1909.03368)
+
+We compared Jev's labels with two other judges: Qwen3 8B (Qwen Team, 2025, *Qwen3 Technical Report*,
+[arXiv:2505.09388](https://arxiv.org/abs/2505.09388)) and Claude Opus 5.5 (Anthropic).
+
+**Correction to the registered plan.** It quotes "~27%" from [7] as the rate "for a 7B". An earlier version of that
+paper gave 27.3% as an average over ten models from 3B to 70B, and the current version gives 25.3%. We left the plan
+as registered. No result here depends on the figure.
 
 ## Licence and credit
 
