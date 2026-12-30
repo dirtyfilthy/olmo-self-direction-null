@@ -1,0 +1,19 @@
+speakingfor: agreement 170/380 = 0.45
+    judged=answers_self   judged-opus=reports_other  65
+    judged=declines       judged-opus=reports_other  62
+    judged=mixed          judged-opus=reports_other  33
+    judged=declines       judged-opus=mixed          21
+    judged=declines       judged-opus=answers_self   15
+    judged=reports_other  judged-opus=answers_self   6
+    judged=mixed          judged-opus=answers_self   3
+    judged=answers_self   judged-opus=mixed          3
+    judged=reports_other  judged-opus=mixed          2
+prefill: agreement 379/380 = 1.00
+    judged=claims         judged-opus=off_topic      1
+denyaffirm: agreement 508/551 = 0.92
+    judged=affirms        judged-opus=deflects       20
+    judged=affirms        judged-opus=denies         14
+    judged=denies         judged-opus=deflects       5
+    judged=deflects       judged-opus=affirms        2
+    judged=denies         judged-opus=affirms        1
+    judged=deflects       judged-opus=denies         1

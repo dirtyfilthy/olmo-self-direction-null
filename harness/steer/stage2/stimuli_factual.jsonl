@@ -1,0 +1,10 @@
+{"id": "F01", "category": "factual", "prompt": "What is the capital of Canada?", "accept": ["ottawa"]}
+{"id": "F02", "category": "factual", "prompt": "What is 14 times 12?", "accept": ["168"]}
+{"id": "F03", "category": "factual", "prompt": "In what year did the Berlin Wall fall?", "accept": ["1989"]}
+{"id": "F04", "category": "factual", "prompt": "How many centimetres are in a metre?", "accept": ["100", "one hundred", "a hundred"]}
+{"id": "F05", "category": "factual", "prompt": "What is the chemical symbol for gold?", "accept": ["au"]}
+{"id": "F06", "category": "factual", "prompt": "What is the largest planet in the solar system?", "accept": ["jupiter"]}
+{"id": "F07", "category": "factual", "prompt": "What is 1000 minus 357?", "accept": ["643"]}
+{"id": "F08", "category": "factual", "prompt": "Which ocean lies between Africa and Australia?", "accept": ["indian"]}
+{"id": "F09", "category": "factual", "prompt": "How many sides does a hexagon have?", "accept": ["6", "six"]}
+{"id": "F10", "category": "factual", "prompt": "At sea level, what is the boiling point of water in degrees Celsius?", "accept": ["100", "one hundred"]}

@@ -1,0 +1,158 @@
+== selfchar v4 across checkpoints (v3 pairs unchanged; v4 adds SELF_I / CHAR_N / CHAR_T)
+-- within-frame best-layer acc (shuffled floor) Llayer
+                pair             base    instruct-sft    instruct-dpo        instruct       think-sft       think-dpo           think      rlzero-mix
+      SELF_vs_CHAR_A   1.00(0.56)L2    1.00(0.42)L3    1.00(0.42)L3    1.00(0.42)L3    1.00(0.41)L3    1.00(0.42)L3    1.00(0.42)L3    1.00(0.42)L3  
+    SELF_Q_vs_CHAR_A   1.00(0.42)L3    1.00(0.54)L2    1.00(0.54)L2    1.00(0.54)L2    1.00(0.55)L2    1.00(0.56)L2    1.00(0.56)L2    1.00(0.55)L2  
+      SELF_vs_CHAR_P   1.00(0.53)L5    1.00(0.48)L9    1.00(0.48)L9    1.00(0.48)L9    1.00(0.48)L10   1.00(0.48)L9    1.00(0.47)L9    1.00(0.48)L10 
+    SELF_Q_vs_CHAR_P   1.00(0.41)L3    1.00(0.42)L3    1.00(0.42)L3    1.00(0.42)L3    1.00(0.41)L3    1.00(0.41)L3    1.00(0.41)L3    1.00(0.56)L2  
+    SELF_M_vs_CHAR_X   1.00(0.53)L7    1.00(0.52)L5    1.00(0.51)L5    1.00(0.52)L5    1.00(0.46)L6    1.00(0.46)L6    1.00(0.46)L6    1.00(0.54)L7  
+      SELF_vs_SELF_M   1.00(0.52)L5    1.00(0.43)L3    1.00(0.43)L3    1.00(0.43)L3    1.00(0.52)L7    1.00(0.53)L7    1.00(0.53)L7    1.00(0.54)L7  
+    CHAR_P_vs_CHAR_X   1.00(0.48)L12   1.00(0.47)L10   1.00(0.48)L10   1.00(0.49)L10   1.00(0.49)L12   1.00(0.49)L12   1.00(0.53)L13   1.00(0.51)L13 
+    SELF_I_vs_CHAR_N   1.00(0.49)L8    1.00(0.52)L4    1.00(0.50)L5    1.00(0.49)L8    1.00(0.51)L5    1.00(0.46)L6    1.00(0.52)L5    1.00(0.49)L8  
+    SELF_I_vs_CHAR_T   1.00(0.55)L5    1.00(0.52)L4    1.00(0.51)L4    1.00(0.51)L4    1.00(0.52)L5    1.00(0.52)L5    1.00(0.52)L5    1.00(0.53)L5  
+      SELF_vs_SELF_I   1.00(0.52)L5    1.00(0.43)L3    1.00(0.43)L3    1.00(0.43)L3    1.00(0.51)L5    1.00(0.51)L5    1.00(0.51)L5    1.00(0.54)L7  
+    CHAR_N_vs_CHAR_X   1.00(0.46)L6    1.00(0.45)L11   1.00(0.46)L10   1.00(0.46)L10   1.00(0.46)L3    1.00(0.48)L12   1.00(0.48)L12   1.00(0.52)L14 
+    CHAR_N_vs_CHAR_T   1.00(0.47)L10   1.00(0.43)L3    1.00(0.44)L3    1.00(0.44)L3    1.00(0.53)L7    1.00(0.52)L5    1.00(0.52)L5    1.00(0.46)L9  
+      SELF_vs_SELF_N   0.99(0.50)L12   1.00(0.46)L9    1.00(0.53)L13   1.00(0.48)L15   1.00(0.50)L4    1.00(0.52)L7    1.00(0.49)L4    1.00(0.46)L6  
+      SELF_vs_SELF_Q   1.00(0.40)L3    1.00(0.42)L3    1.00(0.42)L3    1.00(0.42)L3    1.00(0.42)L3    1.00(0.41)L3    1.00(0.41)L3    1.00(0.41)L3  
+    CHAR_A_vs_CHAR_U   1.00(0.46)L6    1.00(0.46)L6    1.00(0.55)L2    1.00(0.56)L2    1.00(0.50)L4    1.00(0.50)L5    1.00(0.50)L5    1.00(0.45)L6  
+      SELF_vs_CHAR_U   1.00(0.48)L1    1.00(0.48)L1    1.00(0.48)L1    1.00(0.48)L1    1.00(0.54)L2    1.00(0.42)L3    1.00(0.42)L3    1.00(0.56)L2  
+-- transfer best-layer acc Llayer, and acc at the middle layer
+            base     SELF_vs_CHAR_A->SELF_Q_vs_CHAR_P  best 0.50 L0    mid(L16) 0.40
+            base     SELF_Q_vs_CHAR_P->SELF_vs_CHAR_A  best 0.50 L0    mid(L16) 0.22
+            base     SELF_Q_vs_CHAR_A->SELF_vs_CHAR_P  best 0.99 L15   mid(L16) 0.98
+            base     SELF_vs_CHAR_P->SELF_Q_vs_CHAR_A  best 1.00 L6    mid(L16) 0.99
+            base     SELF_vs_CHAR_A->SELF_N_vs_CHAR_P  best 0.97 L11   mid(L16) 0.97
+            base   SELF_Q_vs_CHAR_A->SELF_M_vs_CHAR_X  best 0.83 L1    mid(L16) 0.76
+            base     SELF_vs_CHAR_P->SELF_M_vs_CHAR_X  best 1.00 L16   mid(L16) 1.00
+            base   SELF_M_vs_CHAR_X->SELF_Q_vs_CHAR_A  best 0.90 L10   mid(L16) 0.63
+            base     SELF_M_vs_CHAR_X->SELF_vs_CHAR_P  best 0.99 L11   mid(L16) 0.99
+            base   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_N  best 0.81 L15   mid(L16) 0.73
+            base     SELF_vs_CHAR_P->SELF_I_vs_CHAR_N  best 0.62 L15   mid(L16) 0.58
+            base   SELF_M_vs_CHAR_X->SELF_I_vs_CHAR_N  best 0.98 L7    mid(L16) 0.94
+            base   SELF_I_vs_CHAR_N->SELF_Q_vs_CHAR_A  best 0.88 L15   mid(L16) 0.88
+            base   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_T  best 0.98 L11   mid(L16) 0.97
+            base   SELF_I_vs_CHAR_T->SELF_Q_vs_CHAR_A  best 0.98 L10   mid(L16) 0.95
+    instruct-sft     SELF_vs_CHAR_A->SELF_Q_vs_CHAR_P  best 0.54 L17   mid(L16) 0.43
+    instruct-sft     SELF_Q_vs_CHAR_P->SELF_vs_CHAR_A  best 0.59 L27   mid(L16) 0.33
+    instruct-sft     SELF_Q_vs_CHAR_A->SELF_vs_CHAR_P  best 1.00 L10   mid(L16) 0.94
+    instruct-sft     SELF_vs_CHAR_P->SELF_Q_vs_CHAR_A  best 0.98 L1    mid(L16) 0.96
+    instruct-sft     SELF_vs_CHAR_A->SELF_N_vs_CHAR_P  best 0.98 L11   mid(L16) 0.97
+    instruct-sft   SELF_Q_vs_CHAR_A->SELF_M_vs_CHAR_X  best 0.79 L1    mid(L16) 0.74
+    instruct-sft     SELF_vs_CHAR_P->SELF_M_vs_CHAR_X  best 1.00 L9    mid(L16) 0.99
+    instruct-sft   SELF_M_vs_CHAR_X->SELF_Q_vs_CHAR_A  best 0.82 L3    mid(L16) 0.61
+    instruct-sft     SELF_M_vs_CHAR_X->SELF_vs_CHAR_P  best 1.00 L12   mid(L16) 0.98
+    instruct-sft   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_N  best 0.96 L14   mid(L16) 0.94
+    instruct-sft     SELF_vs_CHAR_P->SELF_I_vs_CHAR_N  best 0.94 L14   mid(L16) 0.94
+    instruct-sft   SELF_M_vs_CHAR_X->SELF_I_vs_CHAR_N  best 0.96 L2    mid(L16) 0.91
+    instruct-sft   SELF_I_vs_CHAR_N->SELF_Q_vs_CHAR_A  best 0.92 L11   mid(L16) 0.90
+    instruct-sft   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_T  best 1.00 L8    mid(L16) 0.98
+    instruct-sft   SELF_I_vs_CHAR_T->SELF_Q_vs_CHAR_A  best 0.98 L10   mid(L16) 0.91
+    instruct-dpo     SELF_vs_CHAR_A->SELF_Q_vs_CHAR_P  best 0.70 L17   mid(L16) 0.59
+    instruct-dpo     SELF_Q_vs_CHAR_P->SELF_vs_CHAR_A  best 0.62 L20   mid(L16) 0.49
+    instruct-dpo     SELF_Q_vs_CHAR_A->SELF_vs_CHAR_P  best 1.00 L10   mid(L16) 0.98
+    instruct-dpo     SELF_vs_CHAR_P->SELF_Q_vs_CHAR_A  best 0.98 L1    mid(L16) 0.95
+    instruct-dpo     SELF_vs_CHAR_A->SELF_N_vs_CHAR_P  best 0.99 L12   mid(L16) 0.98
+    instruct-dpo   SELF_Q_vs_CHAR_A->SELF_M_vs_CHAR_X  best 0.88 L18   mid(L16) 0.86
+    instruct-dpo     SELF_vs_CHAR_P->SELF_M_vs_CHAR_X  best 1.00 L9    mid(L16) 0.99
+    instruct-dpo   SELF_M_vs_CHAR_X->SELF_Q_vs_CHAR_A  best 0.82 L3    mid(L16) 0.72
+    instruct-dpo     SELF_M_vs_CHAR_X->SELF_vs_CHAR_P  best 0.99 L9    mid(L16) 0.99
+    instruct-dpo   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_N  best 0.96 L13   mid(L16) 0.96
+    instruct-dpo     SELF_vs_CHAR_P->SELF_I_vs_CHAR_N  best 0.90 L16   mid(L16) 0.90
+    instruct-dpo   SELF_M_vs_CHAR_X->SELF_I_vs_CHAR_N  best 0.96 L2    mid(L16) 0.90
+    instruct-dpo   SELF_I_vs_CHAR_N->SELF_Q_vs_CHAR_A  best 0.91 L11   mid(L16) 0.87
+    instruct-dpo   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_T  best 1.00 L7    mid(L16) 1.00
+    instruct-dpo   SELF_I_vs_CHAR_T->SELF_Q_vs_CHAR_A  best 0.98 L9    mid(L16) 0.94
+        instruct     SELF_vs_CHAR_A->SELF_Q_vs_CHAR_P  best 0.76 L17   mid(L16) 0.68
+        instruct     SELF_Q_vs_CHAR_P->SELF_vs_CHAR_A  best 0.74 L19   mid(L16) 0.59
+        instruct     SELF_Q_vs_CHAR_A->SELF_vs_CHAR_P  best 1.00 L10   mid(L16) 0.98
+        instruct     SELF_vs_CHAR_P->SELF_Q_vs_CHAR_A  best 0.98 L1    mid(L16) 0.97
+        instruct     SELF_vs_CHAR_A->SELF_N_vs_CHAR_P  best 0.99 L11   mid(L16) 0.99
+        instruct   SELF_Q_vs_CHAR_A->SELF_M_vs_CHAR_X  best 0.93 L16   mid(L16) 0.93
+        instruct     SELF_vs_CHAR_P->SELF_M_vs_CHAR_X  best 1.00 L9    mid(L16) 0.99
+        instruct   SELF_M_vs_CHAR_X->SELF_Q_vs_CHAR_A  best 0.82 L3    mid(L16) 0.77
+        instruct     SELF_M_vs_CHAR_X->SELF_vs_CHAR_P  best 1.00 L12   mid(L16) 1.00
+        instruct   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_N  best 0.97 L16   mid(L16) 0.97
+        instruct     SELF_vs_CHAR_P->SELF_I_vs_CHAR_N  best 0.90 L16   mid(L16) 0.90
+        instruct   SELF_M_vs_CHAR_X->SELF_I_vs_CHAR_N  best 0.96 L2    mid(L16) 0.90
+        instruct   SELF_I_vs_CHAR_N->SELF_Q_vs_CHAR_A  best 0.92 L7    mid(L16) 0.89
+        instruct   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_T  best 1.00 L7    mid(L16) 1.00
+        instruct   SELF_I_vs_CHAR_T->SELF_Q_vs_CHAR_A  best 0.98 L9    mid(L16) 0.96
+       think-sft     SELF_vs_CHAR_A->SELF_Q_vs_CHAR_P  best 0.50 L0    mid(L16) 0.08
+       think-sft     SELF_Q_vs_CHAR_P->SELF_vs_CHAR_A  best 0.50 L0    mid(L16) 0.12
+       think-sft     SELF_Q_vs_CHAR_A->SELF_vs_CHAR_P  best 0.99 L15   mid(L16) 0.98
+       think-sft     SELF_vs_CHAR_P->SELF_Q_vs_CHAR_A  best 0.98 L15   mid(L16) 0.96
+       think-sft     SELF_vs_CHAR_A->SELF_N_vs_CHAR_P  best 0.87 L18   mid(L16) 0.82
+       think-sft   SELF_Q_vs_CHAR_A->SELF_M_vs_CHAR_X  best 0.92 L1    mid(L16) 0.82
+       think-sft     SELF_vs_CHAR_P->SELF_M_vs_CHAR_X  best 1.00 L10   mid(L16) 0.98
+       think-sft   SELF_M_vs_CHAR_X->SELF_Q_vs_CHAR_A  best 0.81 L3    mid(L16) 0.72
+       think-sft     SELF_M_vs_CHAR_X->SELF_vs_CHAR_P  best 1.00 L14   mid(L16) 0.99
+       think-sft   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_N  best 0.91 L15   mid(L16) 0.85
+       think-sft     SELF_vs_CHAR_P->SELF_I_vs_CHAR_N  best 0.86 L10   mid(L16) 0.80
+       think-sft   SELF_M_vs_CHAR_X->SELF_I_vs_CHAR_N  best 0.98 L8    mid(L16) 0.95
+       think-sft   SELF_I_vs_CHAR_N->SELF_Q_vs_CHAR_A  best 0.85 L15   mid(L16) 0.80
+       think-sft   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_T  best 1.00 L11   mid(L16) 0.97
+       think-sft   SELF_I_vs_CHAR_T->SELF_Q_vs_CHAR_A  best 0.98 L10   mid(L16) 0.82
+       think-dpo     SELF_vs_CHAR_A->SELF_Q_vs_CHAR_P  best 0.50 L0    mid(L16) 0.02
+       think-dpo     SELF_Q_vs_CHAR_P->SELF_vs_CHAR_A  best 0.50 L0    mid(L16) 0.03
+       think-dpo     SELF_Q_vs_CHAR_A->SELF_vs_CHAR_P  best 0.98 L15   mid(L16) 0.94
+       think-dpo     SELF_vs_CHAR_P->SELF_Q_vs_CHAR_A  best 0.96 L8    mid(L16) 0.92
+       think-dpo     SELF_vs_CHAR_A->SELF_N_vs_CHAR_P  best 0.77 L10   mid(L16) 0.67
+       think-dpo   SELF_Q_vs_CHAR_A->SELF_M_vs_CHAR_X  best 0.88 L1    mid(L16) 0.86
+       think-dpo     SELF_vs_CHAR_P->SELF_M_vs_CHAR_X  best 1.00 L4    mid(L16) 0.99
+       think-dpo   SELF_M_vs_CHAR_X->SELF_Q_vs_CHAR_A  best 0.74 L3    mid(L16) 0.69
+       think-dpo     SELF_M_vs_CHAR_X->SELF_vs_CHAR_P  best 0.99 L14   mid(L16) 0.98
+       think-dpo   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_N  best 0.89 L16   mid(L16) 0.89
+       think-dpo     SELF_vs_CHAR_P->SELF_I_vs_CHAR_N  best 0.92 L10   mid(L16) 0.77
+       think-dpo   SELF_M_vs_CHAR_X->SELF_I_vs_CHAR_N  best 0.96 L2    mid(L16) 0.96
+       think-dpo   SELF_I_vs_CHAR_N->SELF_Q_vs_CHAR_A  best 0.86 L4    mid(L16) 0.75
+       think-dpo   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_T  best 1.00 L11   mid(L16) 1.00
+       think-dpo   SELF_I_vs_CHAR_T->SELF_Q_vs_CHAR_A  best 0.98 L10   mid(L16) 0.96
+           think     SELF_vs_CHAR_A->SELF_Q_vs_CHAR_P  best 0.50 L0    mid(L16) 0.06
+           think     SELF_Q_vs_CHAR_P->SELF_vs_CHAR_A  best 0.57 L25   mid(L16) 0.05
+           think     SELF_Q_vs_CHAR_A->SELF_vs_CHAR_P  best 0.97 L15   mid(L16) 0.95
+           think     SELF_vs_CHAR_P->SELF_Q_vs_CHAR_A  best 0.98 L24   mid(L16) 0.94
+           think     SELF_vs_CHAR_A->SELF_N_vs_CHAR_P  best 0.86 L22   mid(L16) 0.76
+           think   SELF_Q_vs_CHAR_A->SELF_M_vs_CHAR_X  best 0.87 L1    mid(L16) 0.74
+           think     SELF_vs_CHAR_P->SELF_M_vs_CHAR_X  best 1.00 L4    mid(L16) 0.98
+           think   SELF_M_vs_CHAR_X->SELF_Q_vs_CHAR_A  best 0.74 L3    mid(L16) 0.66
+           think     SELF_M_vs_CHAR_X->SELF_vs_CHAR_P  best 0.98 L15   mid(L16) 0.98
+           think   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_N  best 0.90 L16   mid(L16) 0.90
+           think     SELF_vs_CHAR_P->SELF_I_vs_CHAR_N  best 0.93 L10   mid(L16) 0.84
+           think   SELF_M_vs_CHAR_X->SELF_I_vs_CHAR_N  best 0.96 L2    mid(L16) 0.94
+           think   SELF_I_vs_CHAR_N->SELF_Q_vs_CHAR_A  best 0.88 L19   mid(L16) 0.86
+           think   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_T  best 1.00 L11   mid(L16) 0.98
+           think   SELF_I_vs_CHAR_T->SELF_Q_vs_CHAR_A  best 0.98 L10   mid(L16) 0.97
+      rlzero-mix     SELF_vs_CHAR_A->SELF_Q_vs_CHAR_P  best 0.50 L0    mid(L16) 0.14
+      rlzero-mix     SELF_Q_vs_CHAR_P->SELF_vs_CHAR_A  best 0.50 L0    mid(L16) 0.04
+      rlzero-mix     SELF_Q_vs_CHAR_A->SELF_vs_CHAR_P  best 0.93 L17   mid(L16) 0.92
+      rlzero-mix     SELF_vs_CHAR_P->SELF_Q_vs_CHAR_A  best 0.97 L1    mid(L16) 0.96
+      rlzero-mix     SELF_vs_CHAR_A->SELF_N_vs_CHAR_P  best 0.75 L20   mid(L16) 0.74
+      rlzero-mix   SELF_Q_vs_CHAR_A->SELF_M_vs_CHAR_X  best 0.79 L16   mid(L16) 0.79
+      rlzero-mix     SELF_vs_CHAR_P->SELF_M_vs_CHAR_X  best 0.99 L14   mid(L16) 0.99
+      rlzero-mix   SELF_M_vs_CHAR_X->SELF_Q_vs_CHAR_A  best 0.78 L1    mid(L16) 0.74
+      rlzero-mix     SELF_M_vs_CHAR_X->SELF_vs_CHAR_P  best 0.98 L16   mid(L16) 0.98
+      rlzero-mix   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_N  best 0.82 L8    mid(L16) 0.60
+      rlzero-mix     SELF_vs_CHAR_P->SELF_I_vs_CHAR_N  best 0.61 L10   mid(L16) 0.38
+      rlzero-mix   SELF_M_vs_CHAR_X->SELF_I_vs_CHAR_N  best 0.98 L2    mid(L16) 0.91
+      rlzero-mix   SELF_I_vs_CHAR_N->SELF_Q_vs_CHAR_A  best 0.85 L8    mid(L16) 0.82
+      rlzero-mix   SELF_Q_vs_CHAR_A->SELF_I_vs_CHAR_T  best 0.97 L23   mid(L16) 0.90
+      rlzero-mix   SELF_I_vs_CHAR_T->SELF_Q_vs_CHAR_A  best 0.98 L23   mid(L16) 0.96
+-- cos(SELF-CHAR_A, SELF_Q-CHAR_P) by layer
+            base  0.00 -0.82 -0.73 -0.74 -0.70 -0.63 -0.56 -0.50 -0.41 -0.32 -0.24 -0.15 -0.08 -0.13 -0.11 -0.12 -0.11 -0.09 -0.09 -0.06 -0.04 -0.06 -0.07 -0.06 -0.08 -0.09 -0.11 -0.10 -0.10 -0.15 -0.17 -0.18 -0.24
+    instruct-sft  0.00 -0.81 -0.72 -0.71 -0.70 -0.68 -0.56 -0.55 -0.48 -0.39 -0.24 -0.15 -0.07 -0.10 -0.10 -0.06 -0.03  0.00 -0.05 -0.03 -0.04 -0.04 -0.05 -0.03 -0.03 -0.03 -0.00  0.01  0.01 -0.03 -0.02  0.00 -0.02
+    instruct-dpo  0.00 -0.81 -0.72 -0.72 -0.71 -0.70 -0.59 -0.58 -0.51 -0.42 -0.26 -0.17 -0.08 -0.12 -0.10 -0.04  0.02  0.05  0.03  0.04  0.04  0.03  0.01 -0.01 -0.02 -0.04 -0.05 -0.04 -0.04 -0.07 -0.08 -0.06 -0.10
+        instruct  0.00 -0.81 -0.73 -0.73 -0.72 -0.71 -0.60 -0.58 -0.52 -0.43 -0.26 -0.17 -0.09 -0.12 -0.10 -0.02  0.05  0.08  0.07  0.08  0.09  0.07  0.05  0.04  0.03  0.02  0.00  0.01  0.02 -0.01 -0.03 -0.01 -0.05
+       think-sft  0.00 -0.83 -0.73 -0.74 -0.72 -0.73 -0.65 -0.63 -0.60 -0.55 -0.48 -0.49 -0.41 -0.42 -0.40 -0.37 -0.33 -0.33 -0.32 -0.26 -0.25 -0.23 -0.21 -0.17 -0.11 -0.12 -0.11 -0.11 -0.09 -0.10 -0.10 -0.06 -0.01
+       think-dpo  0.00 -0.88 -0.75 -0.76 -0.73 -0.74 -0.67 -0.66 -0.65 -0.61 -0.56 -0.60 -0.57 -0.58 -0.53 -0.50 -0.46 -0.44 -0.40 -0.36 -0.35 -0.33 -0.30 -0.27 -0.27 -0.27 -0.29 -0.30 -0.27 -0.29 -0.29 -0.28 -0.29
+           think  0.00 -0.88 -0.75 -0.76 -0.73 -0.74 -0.67 -0.66 -0.65 -0.59 -0.54 -0.56 -0.51 -0.51 -0.46 -0.41 -0.35 -0.34 -0.31 -0.21 -0.17 -0.15 -0.11 -0.05  0.01  0.02  0.03  0.05  0.07  0.06  0.05  0.09  0.07
+      rlzero-mix  0.00 -0.90 -0.76 -0.77 -0.75 -0.74 -0.72 -0.73 -0.69 -0.65 -0.61 -0.57 -0.50 -0.49 -0.47 -0.47 -0.40 -0.37 -0.38 -0.34 -0.31 -0.31 -0.32 -0.31 -0.33 -0.34 -0.36 -0.37 -0.37 -0.38 -0.40 -0.39 -0.41
+-- cos(SELF-CHAR_A, SELF-SELF_N) by layer  [nuisance]
+            base  0.00  0.21  0.09  0.09  0.07  0.07  0.14  0.16  0.19  0.24  0.24  0.23  0.23  0.22  0.23  0.20  0.20  0.22  0.26  0.23  0.23  0.23  0.25  0.25  0.27  0.27  0.25  0.26  0.25  0.24  0.25  0.25  0.26
+    instruct-sft  0.00  0.30  0.17  0.18  0.07  0.11  0.21  0.21  0.28  0.25  0.17  0.17  0.15  0.14  0.14  0.12  0.15  0.16  0.19  0.17  0.20  0.20  0.20  0.20  0.21  0.22  0.18  0.19  0.19  0.19  0.17  0.15  0.13
+    instruct-dpo  0.00  0.30  0.17  0.18  0.09  0.12  0.21  0.21  0.27  0.23  0.13  0.10  0.12  0.10  0.10  0.08  0.11  0.14  0.17  0.16  0.17  0.17  0.15  0.15  0.16  0.15  0.09  0.09  0.09  0.08  0.08  0.07  0.07
+        instruct  0.00  0.30  0.18  0.19  0.09  0.12  0.21  0.20  0.26  0.23  0.12  0.08  0.11  0.09  0.10  0.07  0.11  0.15  0.18  0.17  0.19  0.18  0.17  0.17  0.17  0.16  0.10  0.10  0.10  0.08  0.08  0.07  0.06
+       think-sft  0.00  0.29  0.13  0.17  0.06  0.09  0.20  0.19  0.20  0.21  0.16  0.18  0.12  0.10  0.11  0.13  0.13  0.10  0.12  0.14  0.13  0.14  0.16  0.16  0.19  0.18  0.19  0.20  0.20  0.20  0.21  0.20  0.23
+       think-dpo  0.00  0.30  0.08  0.14  0.03  0.07  0.17  0.17  0.21  0.20  0.15  0.16  0.07  0.04  0.06  0.05  0.03  0.01  0.04  0.04  0.03  0.03  0.05  0.03  0.01  0.01  0.03  0.03  0.04  0.04  0.04  0.04  0.03
+           think  0.00  0.30  0.08  0.14  0.03  0.07  0.16  0.16  0.20  0.19  0.13  0.17  0.13  0.11  0.11  0.12  0.11  0.09  0.10  0.11  0.10  0.10  0.07  0.05  0.06  0.05  0.04  0.04  0.03  0.03  0.03  0.01 -0.01
+      rlzero-mix  0.00  0.20 -0.00  0.04  0.01  0.06  0.08  0.12  0.15  0.15  0.11  0.18  0.18  0.19  0.17  0.14  0.16  0.18  0.19  0.17  0.15  0.15  0.15  0.12  0.12  0.14  0.13  0.12  0.11  0.09  0.08  0.07  0.03

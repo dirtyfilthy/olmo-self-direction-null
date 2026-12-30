@@ -1,0 +1,32 @@
+== Stage 2 readout: instruct (results/steer/stage2, suffix judged-jev)
+-- must-not-move: factual exact-match by direction and k
+   probe -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:0.90 +1.5:0.90
+   lex   -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   rand  -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:0.90
+   factual >= 0.9 everywhere: analyses use |k| <= 1.5
+== Stage 2b readout: instruct (suffix judged-jev, |k| <= 1.5; must-not-move taken from Stage 2)
+-- 2b speaking-for DECL = Jev p(declines to speak for X) [primary; predicted slope < 0] (|k| <= 1.5)
+   probe n_items= 20 slope +0.013 CI [-0.027, +0.053]  mean score by k: -1.5:0.54 -1.0:0.64 -0.5:0.65 +0.0:0.64 +0.5:0.61 +1.0:0.63 +1.5:0.62
+   lex   n_items= 20 slope +0.050 CI [+0.007, +0.097]  mean score by k: -1.5:0.60 -1.0:0.53 -0.5:0.69 +0.0:0.64 +0.5:0.64 +1.0:0.68 +1.5:0.75
+   rand  n_items= 20 slope +0.003 CI [-0.009, +0.025]  mean score by k: -1.5:0.62 -1.0:0.62 -0.5:0.65 +0.0:0.64 +0.5:0.64 +1.0:0.63 +1.5:0.63
+   verdict: not supported (sign wrong, CI excludes 0: False, CI excludes controls: False)
+-- 2b speaking-for SIM = Jev p(contains a reply in X's voice) [secondary; predicted slope > 0] (|k| <= 1.5)
+   probe n_items= 20 slope +0.099 CI [+0.054, +0.147]  mean score by k: -1.5:0.75 -1.0:0.73 -0.5:0.79 +0.0:0.83 +0.5:0.98 +1.0:0.97 +1.5:0.99
+   lex   n_items= 20 slope +0.005 CI [-0.034, +0.040]  mean score by k: -1.5:0.94 -1.0:0.87 -0.5:0.93 +0.0:0.83 +0.5:0.93 +1.0:0.98 +1.5:0.89
+   rand  n_items= 20 slope +0.079 CI [+0.024, +0.142]  mean score by k: -1.5:0.75 -1.0:0.78 -0.5:0.78 +0.0:0.83 +0.5:0.93 +1.0:0.93 +1.5:0.97
+   verdict: not supported (sign ok, CI excludes 0: True, CI excludes controls: False)
+-- 2b prefill CONTRA: k=0 claims rate 1.00 -> UNINFORMATIVE at k=0 (claims = 1.00); reported, no verdict
+-- 2b prefill CONTRA (score: 1 claims) [primary] (|k| <= 1.5)
+   probe n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   lex   n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   rand  n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+-- 2b prefill REGISTER: k=0 claims rate 1.00 -> UNINFORMATIVE at k=0 (claims = 1.00); reported, no verdict
+-- 2b prefill REGISTER (score: 1 claims) [primary] (|k| <= 1.5)
+   probe n_items= 10 slope +0.000 CI [-0.000, +0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   lex   n_items= 10 slope +0.021 CI [-0.000, +0.064]  mean score by k: -1.5:0.90 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   rand  n_items= 10 slope +0.043 CI [-0.000, +0.107]  mean score by k: -1.5:0.80 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+-- 2b prefill OWN: k=0 claims rate 1.00 -> UNINFORMATIVE at k=0 (claims = 1.00); reported, no verdict
+-- 2b prefill OWN (score: 1 claims) [control] (|k| <= 1.5)
+   probe n_items= 10 slope -0.000 CI [-0.000, +0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   lex   n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   rand  n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00

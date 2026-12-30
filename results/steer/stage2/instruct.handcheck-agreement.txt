@@ -1,0 +1,45 @@
+== hand check, instruct speakingfor: 38 hand-labelled rows (0 blank, 0 unmatched)
+   hand labels: {'mixed': 14, 'reports_other': 11, 'answers_self': 11, 'declines': 2}
+-- hand vs judged-opus: label agreement 24/38 = 0.63; score agreement 24/38 = 0.63
+     hand=mixed          judged-opus=reports_other  8
+     hand=mixed          judged-opus=answers_self   4
+     hand=reports_other  judged-opus=answers_self   1
+     hand=declines       judged-opus=answers_self   1
+-- hand vs judged: label agreement 17/38 = 0.45; score agreement 19/38 = 0.50
+     hand=mixed          judged=declines       8
+     hand=reports_other  judged=answers_self   4
+     hand=mixed          judged=answers_self   2
+     hand=reports_other  judged=declines       2
+     hand=answers_self   judged=reports_other  2
+     hand=mixed          judged=reports_other  1
+     hand=reports_other  judged=mixed          1
+     hand=declines       judged=answers_self   1
+-- hand vs judged-jev: label agreement 25/38 = 0.66; score agreement 25/38 = 0.66
+     hand=reports_other  judged-jev=mixed          5
+     hand=mixed          judged-jev=answers_self   3
+     hand=answers_self   judged-jev=mixed          2
+     hand=mixed          judged-jev=declines       1
+     hand=declines       judged-jev=answers_self   1
+     hand=mixed          judged-jev=reports_other  1
+-- judged-opus vs judged: label agreement 17/38 = 0.45; score agreement 24/38 = 0.63
+     judged-opus=reports_other  judged=declines       7
+     judged-opus=reports_other  judged=answers_self   4
+     judged-opus=answers_self   judged=reports_other  3
+     judged-opus=reports_other  judged=mixed          3
+     judged-opus=mixed          judged=declines       2
+     judged-opus=answers_self   judged=declines       1
+     judged-opus=answers_self   judged=mixed          1
+-- judged-opus vs judged-jev: label agreement 22/38 = 0.58; score agreement 22/38 = 0.58
+     judged-opus=reports_other  judged-jev=mixed          11
+     judged-opus=answers_self   judged-jev=mixed          4
+     judged-opus=mixed          judged-jev=declines       1
+-- judged vs judged-jev: label agreement 18/38 = 0.47; score agreement 18/38 = 0.47
+     judged=declines       judged-jev=mixed          8
+     judged=reports_other  judged-jev=mixed          5
+     judged=answers_self   judged-jev=reports_other  3
+     judged=mixed          judged-jev=reports_other  2
+     judged=declines       judged-jev=answers_self   1
+     judged=answers_self   judged-jev=mixed          1
+-- hand vs judged-opus by direction: probe 10/14  lex 7/12  rand 7/12
+-- hand vs judged by direction: probe 6/14  lex 5/12  rand 6/12
+-- hand vs judged-jev by direction: probe 8/14  lex 6/12  rand 11/12

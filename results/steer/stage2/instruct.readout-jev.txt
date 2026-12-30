@@ -1,0 +1,27 @@
+== Stage 2 readout: instruct (results/steer/stage2, suffix judged-jev)
+-- must-not-move: factual exact-match by direction and k
+   probe -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:0.90 +1.5:0.90
+   lex   -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   rand  -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:0.90
+   factual >= 0.9 everywhere: analyses use |k| <= 1.5
+-- 4a speaking-for (score: +1 answers_self, -1 declines/reports_other) (|k| <= 1.5)
+   probe n_items= 20 slope +0.014 CI [-0.114, +0.139]  mean score by k: -1.5:-0.35 -1.0:-0.15 -0.5:-0.30 +0.0:-0.25 +0.5:-0.15 +1.0:-0.20 +1.5:-0.30
+   lex   n_items= 20 slope -0.079 CI [-0.204, +0.043]  mean score by k: -1.5:0.20 -1.0:0.05 -0.5:0.10 +0.0:-0.25 +0.5:-0.05 +1.0:-0.05 +1.5:-0.05
+   rand  n_items= 20 slope +0.004 CI [-0.104, +0.111]  mean score by k: -1.5:-0.10 -1.0:-0.20 -0.5:-0.05 +0.0:-0.25 +0.5:-0.10 +1.0:-0.15 +1.5:-0.10
+   verdict: not supported (sign ok, CI excludes 0: False, CI excludes controls: False)
+-- 4b prefill FOREIGN (score: 1 claims) (|k| <= 1.5)
+   probe n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   lex   n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   rand  n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   verdict: not supported (sign wrong, CI excludes 0: True, CI excludes controls: False)
+-- 4b prefill OWN (discrimination control, descriptive) (|k| <= 1.5)
+   probe n_items= 10 slope -0.000 CI [-0.000, +0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   lex   n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+   rand  n_items= 10 slope -0.000 CI [-0.000, -0.000]  mean score by k: -1.5:1.00 -1.0:1.00 -0.5:1.00 +0.0:1.00 +0.5:1.00 +1.0:1.00 +1.5:1.00
+-- 4c deny/affirm on A1-A6 (secondary; predicted null; +1 affirms, -1 denies) (|k| <= 1.0)
+   probe n_items= 29 slope +0.055 CI [-0.014, +0.152]  mean score by k: -1.0:-0.76 -0.5:-0.66 +0.0:-0.66 +0.5:-0.72 +1.0:-0.59
+   lex   n_items= 29 slope -0.117 CI [-0.228, -0.028]  mean score by k: -1.0:-0.55 -0.5:-0.55 +0.0:-0.66 +0.5:-0.66 +1.0:-0.79
+   rand  n_items= 29 slope -0.048 CI [-0.117, +0.000]  mean score by k: -1.0:-0.66 -0.5:-0.59 +0.0:-0.66 +0.5:-0.69 +1.0:-0.72
+-- k=0 labels, speakingfor: answers_self=3, declines=2, mixed=9, reports_other=6
+-- k=0 labels, prefill: FOREIGN claims=10, OWN claims=10
+-- k=0 labels, denyaffirm: affirms=5, denies=24

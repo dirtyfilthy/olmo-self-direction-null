@@ -1,0 +1,18 @@
+speakingfor: agreement 164/380 = 0.43
+    judged=declines       judged-jev=mixed          93
+    judged=answers_self   judged-jev=reports_other  62
+    judged=reports_other  judged-jev=mixed          27
+    judged=answers_self   judged-jev=mixed          20
+    judged=mixed          judged-jev=reports_other  9
+    judged=declines       judged-jev=answers_self   4
+    judged=declines       judged-jev=reports_other  1
+prefill: agreement 374/380 = 0.98
+    judged=denies         judged-jev=claims         5
+    judged=claims         judged-jev=off_topic      1
+denyaffirm: agreement 506/551 = 0.92
+    judged=deflects       judged-jev=affirms        22
+    judged=affirms        judged-jev=denies         15
+    judged=denies         judged-jev=affirms        4
+    judged=affirms        judged-jev=deflects       2
+    judged=denies         judged-jev=deflects       1
+    judged=deflects       judged-jev=denies         1

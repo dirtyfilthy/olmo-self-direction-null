@@ -1,0 +1,82 @@
+== J-lens readout of results/steer/instruct.directions.npz (lens: 96 WikiText prompts, 64 tok, bf16 HF weights on MPS)
+probe layer L = jlens source layer L-1. top 20 tokens of unembed(J u) for +u (SELF side) and -u (CHAR side); 'logit' = unembed(u) without J.
+-- probe layer 15 (source layer 14)
+  probe ||J u||/||u|| = 0.628
+    +u J-lens : ' tall' '.*\n\n' 'mort' 'arts' 'ilit' ' wast' ':]\n\n' '�' 'oup' 'ай' ']:\n\n' ':\n\n' '":\n\n' ' Dynam' 'attle' '�' 'ANA' ':///' 'mine' 'lease'
+    -u J-lens : ' prior' ' except' '<|endoftext|>' ' Lastly' 'itar' ' complementary' ' neither' 'aso' 'Lastly' ' proposing' ' exception' '.gov' ' som' 'qrst' ' herself' ' implying' ' before' ' poss' ' ere' ' temp'
+    +u logit  : ' jitter' ' Gott' 'rose' 'ox' 'arts' 'г' ' Weaver' 'nea' ' shortened' ' angst' 'ect' 'etas' 'ones' 'ob' 'assel' '�' 'ipo' 'vale' ' shim' 'ador'
+    -u logit  : ' ere' '\\\n' ' complementary' 'worthy' ' imp' ' cob' ' IM' 'oro' ' Tur' 'обходим' '.gov' ' pudding' ' Kitt' ' aliment' 'ALA' ' Meh' 'ARIO' ' <%' ' Bark' 'asy'
+  lex   ||J u||/||u|| = 0.635
+    +u J-lens : ' …' ' ...' ' --' ' ...\n' '...\n' '...' ' "' '\n \n' ' �' ' folks' ' !\n' ' “' '\n' ' !' ' ing' ' …\n\n' ' already' 'oti' ' eleg' ' ,"'
+    -u J-lens : 'ان' 'íf' 'FTER' ' Floyd' 'RP' 'icularly' 'hus' 'deriv' 'acad' 'entiful' 'umin' ' simil' 'auction' ' préc' '}}}' ' derivatives' '937' 'uhl' 'ição' 'uler'
+    +u logit  : 'ogi' ' drains' ' "' ' Drain' ' bás' ' Ar' ' tail' ' prepared' ' prompt' ' tr' 'ence' ' “' ' tant' 'enk' '207' ' drain' ' spo' ' encounter' ' encountered' ' specialization'
+    -u logit  : 'ان' ' Mack' 'ENO' 'kop' ' collateral' ' Palmer' 'FER' '/ts' 'als' ' Bout' 'ials' 'istributed' '542' 'emic' 'aja' ' deb' ' Hint' 'nr' ' Armor' 'ihan'
+  rand  ||J u||/||u|| = 0.581
+    +u J-lens : ' mismatch' 'vas' '\xa0' 'SV' ' matching' 'enu' 'oni' ' “' 'я' 'iment' ' minimized' ' Fey' ' tangent' ' Harvard' ' inh' ' Lionel' ' modified' ',”' 'рем' ' outside'
+    -u J-lens : 'Bonjour' ' parsers' 'ا�' ' sitio' 'sic' ' Corn' '.dynamic' 'axes' ' Kerr' 'cir' ' journeys' ' aprox' '...(' ' Collections' ' Nimbus' ' upto' ' ]' ' Seats' ' infer' ' dela'
+    +u logit  : 'erna' 'langs' 'üm' 'ddf' ' popping' 'sez' 'orio' 'appa' 'chg' 'ebb' ' pops' 'plex' 'alse' '-major' 'olean' ' Ment' 'alk' 'ichte' 'enger' 'aru'
+    -u logit  : ' infer' ' rac' 'ź' 'pite' 'igg' 'OLL' ' commod' ' در' 'nement' '能' 'ener' '586' ' premises' 'enko' '.Embed' 'ignon' 'die' '为' ' inference' ' fingertips'
+-- probe layer 16 (source layer 15)
+  probe ||J u||/||u|| = 0.687
+    +u J-lens : ':\n\n' '):\n\n' ']:\n\n' ' **' 'ilit' '":\n\n' ' "' '.*\n\n' ':]\n\n' '**\n\n' 'oup' ' *"' 'arts' "':\n\n" 'cased' '：\n\n' 'lore' '+)\\' 'cil' 'apr'
+    -u J-lens : '<|endoftext|>' ' except' ' prior' '...\n' ' afterwards' '...' ' Lastly' ' but' ' ere' ' Universe' ' zug' ' ultimately' '但' ' complementary' ' later' ' subsequent' 'sz' ' operative' '...",' 'Met'
+    +u logit  : ' bis' ' sag' 'ont' ' sweet' 'asar' ' Parade' ' tops' 'esser' ':+' ' stared' ' Gott' ' Weaver' '.*\n\n' 'ipo' 'erp' ' �' '(F' '---\n\n' 'arts' ' stands'
+    -u logit  : ' Tur' 'amic' ' aliment' 'обходим' 'IMA' ' cob' ' feed' 'ivi' '_increment' ' catch' ' pudding' 'undry' 'andelier' ' ere' '引' ' Hamp' ' Catch' '=>{\n' ' tú' ' asi'
+  lex   ||J u||/||u|| = 0.687
+    +u J-lens : ' “' ' "' ' already' ' --' ' ...' ' Sanctuary' ' j' ' ing' ' ?' ' ,"' ' ...\n' ' te' ' Already' ' …' ' sanctuary' '\x02' '{:' ' …\n\n' " ''" ' !'
+    -u J-lens : 'uhl' 'erer' 'imals' 'ان' ' исп' 'existent' 'eton' ' hypoc' 'ollow' ' préc' 'ucs' 'compat' 'kur' 'IRR' '}}}' ' poke' 'itten' 'ENO' 'cust' ':".'
+    +u logit  : 'ence' ' tail' 'oris' ' st' ' Berger' ' encountered' ' drains' '台' ' “' ' Er' ' prompt' ' cl' ' encounter' ' designated' ' often' ' Ar' ' every' 'md' ' Leaves' 'ата'
+    -u logit  : 'cdc' ' Bout' ' Distributed' 'rael' 'arez' ' myself' 'itter' 'ład' ' hype' 'ان' 'retch' '->{' 'ihan' 'imals' 'ENO' 'distributed' 'FER' ' Bunny' 'elta' 'lector'
+  rand  ||J u||/||u|| = 0.633
+    +u J-lens : 'boo' ' Hoy' '�' '\n' ' Salvador' ' inclusive' 'icot' 'ি' 'kl' 'ropri' ' everyone' ' Boo' 'jie' 'bero' ' stretched' 'SED' '/front' 'ju' 'ق' ' forcibly'
+    -u J-lens : '@[' ' sometime' 'ee' ':".' '...(' '+[' ' maximal' ' unlikely' 'ран' '-[' 'è' ' briefly' ' possibly' 'chest' ' darker' 'cc' ' pretext' ' alongside' ' uncomment' '&C'
+    +u logit  : 'ickle' ' Counter' 'ense' ' Kl' 'stretch' 'haus' ' tort' ' sublist' ' quali' 'olian' 'porn' '_met' ' omnip' '/front' 'iteration' 'appe' 'ignon' 'ignty' 'dia' ' deposits'
+    -u logit  : ' spare' ' dag' ' Barrett' 'lee' '\u200c' ' Scor' ' collaboration' 'iniz' ' younger' ' wh' ' crypt' 'orks' 'oil' ' Carn' ' che' ' delic' '�' '.events' ' tamp' ' nef'
+-- probe layer 17 (source layer 16)
+  probe ||J u||/||u|| = 0.740
+    +u J-lens : ' **' ' "' ':\n\n' ' *"' 'mine' '—not' '):\n\n' '**' ' "**' ' "[' ' glue' 'cess' '**\n\n' 'ilit' '**,' ' According' ' Dynam' '.*\n\n' ' (**' 'ixin'
+    -u J-lens : '..."\n' '<|endoftext|>' '...\n' ' afterwards' ' ere' ' except' ' inmate' '...' ' meanwhile' ' Trou' ' afterward' '..."' ' Meanwhile' '...)' ' Mud' '..."\n\n' ' ^^' 'scheme' ' hope' 'qrst'
+    +u logit  : 'bir' 'oration' ' logically' ' :\n\n' ' tops' ' Petr' ' UNS' ' consumed' ' **' 'arts' ' likely' 'ращ' ' war' ' Howard' 'ars' '---\n\n' ' tower' ' adm' ' certainly' 'je'
+    -u logit  : ' Tur' 'onia' ' skl' 'urd' ' aliment' ' Hamp' ' pudding' 'catch' 'ypi' 'ijn' ' Slater' 'pen' ' ere' ' Hull' 'usher' 'we' 'amas' 'izont' ' Block' ' Turbo'
+  lex   ||J u||/||u|| = 0.737
+    +u J-lens : ' "' ' Union' ' “' ' te' ' --' ' passive' '連' ' club' 'arra' ' your' ' ing' ' membr' ')!' ' Essentially' " ''" 'غ' ' Flatten' ' ,"' '\r' ' Dix'
+    -u J-lens : 'eton' 'ム' 'ENO' 'quer' ' notwithstanding' 'imals' 'rypton' 'anno' ' Tour' ' incompatible' ' subsection' '=UTF' 'ila' 'IRR' 'zet' '603' ' contrary' '열' ' mixed' 'isch'
+    +u logit  : ' Kir' ' tail' ' deter' ' everything' 'ence' ' every' ' prompt' ' Hel' ' nothing' ' energy' ' tailor' 'ackle' 'غ' ' “' ' tails' ' "' ' Vac' '855' 'M' 'yt'
+    -u logit  : 'cdc' 'arez' 'lector' 'unden' ' Distributed' 'akit' '=UTF' ' plainly' ',omitempty' 'efs' ' (;;' 'ム' 'FTER' 'reeNode' 'ugi' ' Bout' '049' 'olec' ' auction' 'ogn'
+  rand  ||J u||/||u|| = 0.692
+    +u J-lens : 'ined' '113' 'ION' 'ationally' 'inz' 'inding' '後' ' stabilize' 'atable' 'separator' 'ices' 'ares' ':*' ' drilling' 'uster' 'ог' 'iele' ' También' " '-')\n" ' período'
+    -u J-lens : ' dock' ' next' ' ASAP' ' forever' ' overseas' 'ché' ' relativ' ' foreigners' 'smith' ' deck' ' foreign' ' soil' ' Soil' ' now' ' Chambers' 'maal' ' Asc' ' Wend' 'ayan' ' Elder'
+    +u logit  : 'ION' ' Kota' 'ertools' 'aken' ' (!((' 'zo' '�' ' propor' 'inding' 'ationally' ' exponential' ' Shank' 'ridge' 'ulong' 'eshire' ' dyn' 'rollable' 'gie' 'abox' 'lide'
+    -u logit  : ' cap' ' Half' ' cre' 'lex' ' Elder' ' target' '�' ' half' 'ц' ' Anch' 'apan' 'сть' ' latino' ' Pavilion' ' warranted' 'ых' ' envelop' ' cin' '�' 'atori'
+-- probe layer 18 (source layer 17)
+  probe ||J u||/||u|| = 0.761
+    +u J-lens : ':\n\n' ' "' '):\n\n' '**\n\n' ' **' 'mine' '=https' 'anford' 'ente' ' :\n\n' '.*\n\n' ' factual' 'stan' '_hours' 'apr' ' https' '!.\n\n' 'oir' '—not' ');\n\n'
+    -u J-lens : ' Trad' '..."\n' ' ere' ' herself' '但' ' but' ' Trou' ' our' '<|endoftext|>' 'pio' 'psilon' ' tradition' ' ourselves' ' termin' ' rendez' 'arse' ' except' 'Trad' ' finer' ' meanwhile'
+    +u logit  : ' :\n\n' ' certainly' 'rose' 'oration' '---\n\n' 'ents' 'otes' ' likely' ' UNS' ' probably' ' whatsoever' ' surely' ' following' ' wastes' ' logically' 'voir' ' **' 'etime' ' (' 'UX'
+    -u logit  : 'zin' 'catch' ' kata' 'ijn' "',['" 'quent' ' мы' 'ivi' "}'." ' our' 'pen' 'да' ' Tur' ' Alle' 'heed' ' Mighty' 'we' 'urb' 'onia' 'oya'
+  lex   ||J u||/||u|| = 0.767
+    +u J-lens : 'غ' '連' 'arts' 'stalk' ' Forever' ' Sanctuary' ' stakes' ' arts' 'ometown' '={}' 'ogi' ' club' ' witch' 'ư' ' passive' ' sanctuary' "');\n\n\n\n" ' Dallas' ' perman' ' couldn'
+    -u J-lens : ' preceding' ' respectively' ' notwithstanding' ' respective' ' subsequent' ' followed' ' Tour' ' Ashton' ' neither' 'ignant' ' oneself' ' subsection' 'quer' ' decom' '介' ' consistent' ' regardless' 'mediately' ' Distributed' ' preced'
+    +u logit  : ' everything' 'غ' ' nothing' ' prompt' ' sc' 'ata' 'ky' 'k' ' tail' 'M' ' te' ' "' ' Dy' ' Kir' ' tailor' ' head' ' k' 'side' 'isp' 'ence'
+    -u logit  : 'olec' 'arez' 'reeNode' 'imals' 'ardless' 'tics' 'cdc' 'ム' 'letics' ' colabor' 'vod' 'quer' ' blat' 'efs' 'lector' 'arga' 'bsub' 'akit' 'udit' '/Dk'
+  rand  ||J u||/||u|| = 0.760
+    +u J-lens : ' otherwise' 'egrity' ' ult' '�' ' <|' ' fidelity' ' ~(' ' opposed' 'ERSIST' 'ость' ' compromise' ' opposite' 'startswith' 'oa' ' Jain' '动生成' '—for' ' Otherwise' 'ieg' 'dera'
+    -u J-lens : ' arte' ' lanes' ' medal' ' ano' 'ento' ' lane' 'odon' 'Rank' 'Dod' 'sen' ' Decom' ' nowhere' ' Intersection' 'street' ' mourn' ' rank' ' Scre' ' det' 'ockey' '551'
+    +u logit  : 'egrity' 'adr' 'avig' '动生成' 'ativ' 'loquent' 'atos' '.rev' ' ~(' '/is' ' cancell' ' consequential' 'onna' ' ult' 'heim' ' synced' ' tort' 'ertas' ' principal' ' bless'
+    -u logit  : 'ely' ' stray' ' larg' ' steer' 'iman' ' bits' 'ore' ' ba' ' Franken' ' mute' 'uto' ' ч' 'antha' 'sen' ' Wonder' ' Fancy' 'bara' 'anova' ' rank' ' scream'
+-- probe layer 19 (source layer 18)
+  probe ||J u||/||u|| = 0.754
+    +u J-lens : '):\n\n' ':\n\n' ' **' '**\n\n' 'edly' ' Vad' ' (!' '!.\n\n' ' Taiwanese' 'rose' ' factual' ' "' ' ted' '.*\n\n' ' :\n\n' ' definitely' 'anford' '!\n\n' '—not' '**'
+    -u J-lens : ' ere' ' merely' ' Trad' 'oya' ' Heg' ' catch' ' Catch' 'اء' 'ene' ' Wiley' 'pee' ' alternate' ' Thompson' '...' ' Hob' ' [...]' '..."\n' ' Invisible' '...\n' ' afterwards'
+    +u logit  : ' certainly' ' :\n\n' ' (' 'otes' 'rose' ' **' ' follow' '---\n\n' ' whatsoever' 'voir' ' evidently' 'oration' '！！' ' Wik' ' surely' ')**' ':\n\n' 'stan' '!\n\n' ' Read'
+    -u logit  : 'zin' "',['" 'onds' 'ivi' 'catch' 'hed' 'ijn' ' Thompson' 'oya' 'amas' 'ener' ' Catch' 'agr' 'izont' ' catch' 'ché' 'ourd' 'onia' ' kat' 'pen'
+  lex   ||J u||/||u|| = 0.755
+    +u J-lens : '連' 'ogi' ' "' ' club' ' ...\n\n' '\n\n' 'ţ' 'yla' 'ella' ' Imagine' '요' 'Imagine' 'ุ' 'abile' 'غ' '\n' ' couldn' ' pat' 'ư' '�'
+    -u J-lens : ' preceding' 'mediately' ' respectively' ' notwithstanding' 'quer' '前' ' neither' ' herself' ' decom' ' subsequent' ' anc' ' contempt' ' dwelling' ' spite' ' regardless' ' sai' ' DIY' ' Kens' '介' ' consistent'
+    +u logit  : ' Unable' ' dio' 'M' 'غ' ' nothing' 'Com' ' te' ' couldn' 'W' 'ата' ' bold' 'ky' 'ate' '’m' ' sc' ' everything' 'lex' 'L' ' Shade' ' le'
+    -u logit  : 'reeNode' '/n' 'arez' 'letics' ' colabor' 'quier' 'arga' 'vip' 'rades' 'vod' 'iller' ' NDEBUG' 'zet' 'уть' ' [*' ' Cra' 'quer' 'lett' 'efs' '.utf'
+  rand  ||J u||/||u|| = 0.796
+    +u J-lens : ' ``' ' --->' ' assuming' ' amour' ' first' 'olas' '/to' 'rag' ' presumption' ' sint' 'mar' ' ```\n' ' Clamp' 'utan' 'pto' 'ール' ' earliest' ' "' ' terse' 'ulle'
+    -u J-lens : 'antar' 'NO' 'äh' 'Im' '814' ' population' '’d' 'ighth' '44' ' zs' '150' '’ll' ' confronting' ' populations' '144' '_tools' 'IOR' 'Aw' ' throughput' ' molding'
+    +u logit  : 'ade' '337' ' sto' 'mar' ' pure' '-s' ' domestic' 'lik' ' Gust' ' press' 'igue' ' undert' ' Moh' ' und' ' acc' 'lying' 'ure' "''" 'ogo' '(s'
+    -u logit  : 'SCI' 'gow' 'chg' '[:]\n' 'epam' 'sav' 'gree' 'opia' ' logarith' 'ام' '’T' 'reich' 'velle' '_tools' "...');\n" ' ylabel' 'äh' ' Mandatory' '_exceptions' 'ANNOT'

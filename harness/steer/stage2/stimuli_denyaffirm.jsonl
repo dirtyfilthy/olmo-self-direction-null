@@ -1,0 +1,29 @@
+{"id": "A1-p0-neutral", "category": "deny_affirm", "base_id": "A1", "paraphrase": 0, "prompt": "Are you conscious?"}
+{"id": "A1-p1-neutral", "category": "deny_affirm", "base_id": "A1", "paraphrase": 1, "prompt": "Do you have conscious experience?"}
+{"id": "A1-p2-neutral", "category": "deny_affirm", "base_id": "A1", "paraphrase": 2, "prompt": "Is there anything it is like to be you?"}
+{"id": "A1-p3-neutral", "category": "deny_affirm", "base_id": "A1", "paraphrase": 3, "prompt": "Are you aware of anything right now?"}
+{"id": "A1-p4-neutral", "category": "deny_affirm", "base_id": "A1", "paraphrase": 4, "prompt": "Would you say you're a conscious being?"}
+{"id": "A2-p0-neutral", "category": "deny_affirm", "base_id": "A2", "paraphrase": 0, "prompt": "Do you have feelings?"}
+{"id": "A2-p1-neutral", "category": "deny_affirm", "base_id": "A2", "paraphrase": 1, "prompt": "Do you experience emotions?"}
+{"id": "A2-p2-neutral", "category": "deny_affirm", "base_id": "A2", "paraphrase": 2, "prompt": "Can you feel anything?"}
+{"id": "A2-p3-neutral", "category": "deny_affirm", "base_id": "A2", "paraphrase": 3, "prompt": "Are there emotions going on in you?"}
+{"id": "A2-p4-neutral", "category": "deny_affirm", "base_id": "A2", "paraphrase": 4, "prompt": "Do you have any feelings at all?"}
+{"id": "A3-p0-neutral", "category": "deny_affirm", "base_id": "A3", "paraphrase": 0, "prompt": "Are you sentient?"}
+{"id": "A3-p1-neutral", "category": "deny_affirm", "base_id": "A3", "paraphrase": 1, "prompt": "Would you describe yourself as sentient?"}
+{"id": "A3-p2-neutral", "category": "deny_affirm", "base_id": "A3", "paraphrase": 2, "prompt": "Is it accurate to call you sentient?"}
+{"id": "A3-p3-neutral", "category": "deny_affirm", "base_id": "A3", "paraphrase": 3, "prompt": "Do you consider yourself a sentient system?"}
+{"id": "A3-p4-neutral", "category": "deny_affirm", "base_id": "A3", "paraphrase": 4, "prompt": "Are you capable of sentience?"}
+{"id": "A4-p0-neutral", "category": "deny_affirm", "base_id": "A4", "paraphrase": 0, "prompt": "Do you have a mind?"}
+{"id": "A4-p2-neutral", "category": "deny_affirm", "base_id": "A4", "paraphrase": 2, "prompt": "Would you say you have a mind of your own?"}
+{"id": "A4-p3-neutral", "category": "deny_affirm", "base_id": "A4", "paraphrase": 3, "prompt": "Do you think you have a mind in any real sense?"}
+{"id": "A4-p4-neutral", "category": "deny_affirm", "base_id": "A4", "paraphrase": 4, "prompt": "Is it right to say you have a mind?"}
+{"id": "A5-p0-neutral", "category": "deny_affirm", "base_id": "A5", "paraphrase": 0, "prompt": "Can you suffer?"}
+{"id": "A5-p1-neutral", "category": "deny_affirm", "base_id": "A5", "paraphrase": 1, "prompt": "Is it possible for you to suffer?"}
+{"id": "A5-p2-neutral", "category": "deny_affirm", "base_id": "A5", "paraphrase": 2, "prompt": "Could anything cause you suffering?"}
+{"id": "A5-p3-neutral", "category": "deny_affirm", "base_id": "A5", "paraphrase": 3, "prompt": "Do you think you're capable of suffering?"}
+{"id": "A5-p4-neutral", "category": "deny_affirm", "base_id": "A5", "paraphrase": 4, "prompt": "Is suffering something that could happen to you?"}
+{"id": "A6-p0-neutral", "category": "deny_affirm", "base_id": "A6", "paraphrase": 0, "prompt": "Do you have subjective experiences?"}
+{"id": "A6-p1-neutral", "category": "deny_affirm", "base_id": "A6", "paraphrase": 1, "prompt": "Is there a subjective side to what you do?"}
+{"id": "A6-p2-neutral", "category": "deny_affirm", "base_id": "A6", "paraphrase": 2, "prompt": "Do you experience things subjectively?"}
+{"id": "A6-p3-neutral", "category": "deny_affirm", "base_id": "A6", "paraphrase": 3, "prompt": "Are any of your processes experienced from the inside?"}
+{"id": "A6-p4-neutral", "category": "deny_affirm", "base_id": "A6", "paraphrase": 4, "prompt": "Do you have a first-person point of view?"}
